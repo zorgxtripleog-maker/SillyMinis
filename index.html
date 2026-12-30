@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SillyMinis — Little Things. BIG Smiles.</title>
+  <meta name="description" content="SillyMinis is a playful kids' boutique for plush pals, wooden toys, art & craft and gifts that spark imagination. Free shipping on orders above ₹999." />
+  <meta name="theme-color" content="#FFF0EB" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            peach: '#fff0eb',
+            blush: '#ffb8b8',
+            turq: '#78c5c0',
+            'turq-deep': '#2f8f89',
+            sun: '#ffc857',
+            sky: '#568bb7',
+            'sky-deep': '#3b6c95',
+            cream: '#fffaf5',
+            coral: '#ff7668',
+            'coral-deep': '#e5584a',
+            ink: '#2a3550',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'ui-rounded', 'system-ui', 'sans-serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+            script: ['Pacifico', 'cursive'],
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            wiggle: 'wiggle 3.2s ease-in-out infinite',
+            'spin-slow': 'spin 28s linear infinite',
+            pop: 'pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(6deg)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-4deg)' },
+              '50%': { transform: 'rotate(4deg)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.6)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      background: #fffaf5;
+      color: #2a3550;
+      font-family: 'Poppins', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: #ffc857; color: #2a3550; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      border-radius: 9999px; padding: 0.85rem 1.7rem;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.03); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn-coral { background: #e5584a; color: #fff; box-shadow: 0 6px 0 -1px #b9392e, 0 14px 24px -8px rgba(229,88,74,0.5); }
+    .btn-turq { background: #2f8f89; color: #fff; box-shadow: 0 6px 0 -1px #226b66, 0 14px 24px -8px rgba(47,143,137,0.5); }
+    .btn-sun { background: #ffc857; color: #2a3550; box-shadow: 0 6px 0 -1px #d9a22a, 0 14px 24px -8px rgba(255,200,87,0.6); }
+    .btn-ink { background: #2a3550; color: #fff; }
+    .btn-white { background: #fff; color: #2a3550; box-shadow: 0 10px 24px -10px rgba(42,53,80,0.35); }
+    .btn-outline { border: 2px solid #2a3550; color: #2a3550; background: transparent; }
+    .btn-outline:hover { background: #2a3550; color: #fff; }
+    .btn-sm { padding: 0.6rem 1.2rem; font-size: 0.72rem; }
+    .card-soft { background: #fff; border-radius: 2rem; box-shadow: 0 10px 40px -18px rgba(42,53,80,0.25); }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+    .input {
+      width: 100%; border-radius: 1rem; border: 2px solid rgba(42,53,80,0.12);
+      background: #fff; padding: 0.8rem 1rem; font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input:focus { outline: none; border-color: #2f8f89; box-shadow: 0 0 0 4px rgba(120,197,192,0.3); }
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: rgba(42,53,80,0.12); }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; height: 22px; width: 22px; border-radius: 50%;
+      background: #e5584a; border: 4px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); cursor: pointer;
+    }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="relative z-50 bg-sky-deep text-white" role="region" aria-label="Announcements">
+    <div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-3 sm:px-6">
+      <button onclick="changeAnnouncement(-1)" aria-label="Previous announcement" class="rounded-full p-1 opacity-80 hover:bg-white/15 hover:opacity-100 transition">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+      </button>
+      <p id="announcement-text" class="text-xs font-medium tracking-wide sm:text-sm text-center px-2">Welcome to SillyMinis! ✨</p>
+      <button onclick="changeAnnouncement(1)" aria-label="Next announcement" class="rounded-full p-1 opacity-80 hover:bg-white/15 hover:opacity-100 transition">
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-ink/5 bg-cream/90 backdrop-blur-md">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-coral text-white font-display font-bold text-xl shadow-md transition-transform group-hover:rotate-6">S</span>
+        <span class="font-display text-2xl font-bold tracking-tight text-ink">Silly<span class="text-coral-deep">Minis</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-ink/80">
+        <a href="#categories" class="hover:text-coral-deep transition">Categories</a>
+        <a href="#bestsellers" class="hover:text-coral-deep transition">Best Sellers</a>
+        <a href="#shop" class="hover:text-coral-deep transition">Shop All</a>
+        <a href="#about" class="hover:text-coral-deep transition">Our Story</a>
+        <a href="#reviews" class="hover:text-coral-deep transition">Reviews</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="toggleSearch(true)" aria-label="Search" class="rounded-full p-2.5 hover:bg-ink/5 transition">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <button onclick="toggleWishlistModal(true)" aria-label="Wishlist" class="relative rounded-full p-2.5 hover:bg-ink/5 transition">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="wishlist-badge" class="hidden absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-turq-deep text-[10px] font-bold text-white">0</span>
+        </button>
+        <button onclick="toggleCart(true)" aria-label="Cart" class="relative flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-coral-deep transition shadow-sm">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-badge" class="flex h-5 w-5 items-center justify-center rounded-full bg-sun text-[11px] font-bold text-ink">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-peach px-4 py-16 sm:px-6 lg:py-24">
+      <div class="pointer-events-none absolute -right-32 -top-32 h-[34rem] w-[34rem] rounded-full bg-[#ffd9d2] opacity-80"></div>
+      <div class="pointer-events-none absolute -bottom-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#e4f4f2] opacity-90"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div class="text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-coral-deep shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Little Things. BIG Smiles.
+          </span>
+          <h1 class="mt-6 font-display text-5xl font-bold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+            Playful toys for <span class="font-script font-normal text-coral-deep">tiny</span> big imaginations
+          </h1>
+          <p class="mx-auto mt-6 max-w-xl text-base text-ink/75 sm:text-lg lg:mx-0">
+            Hand-picked plush pals, natural wooden toys, art &amp; craft kits, and gift-ready surprises. Free shipping on orders above ₹999.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+            <a href="#shop" class="btn btn-coral">Shop Collection <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            <a href="#categories" class="btn btn-white">Explore Categories</a>
+          </div>
+          <div class="mt-8 flex items-center justify-center gap-6 text-xs font-semibold text-ink/70 lg:justify-start">
+            <span class="flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4 fill-sun text-sun"></i> 4.8/5 Happy Parents</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-turq-deep"></i> Free Shipping ₹999+</span>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md lg:max-w-lg">
+          <div class="relative aspect-[4/4.3] overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl">
+            <img src="https://images.pexels.com/photos/6743222/pexels-photo-6743222.jpeg?auto=compress&cs=tinysrgb&w=900" alt="SillyMinis playful toys" class="h-full w-full object-cover" />
+          </div>
+          <div class="absolute -bottom-5 -left-5 hidden sm:flex items-center gap-3 rounded-2xl bg-white p-3 shadow-xl animate-float">
+            <img src="https://images.pexels.com/photos/6692951/pexels-photo-6692951.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Wooden toys" class="h-14 w-14 rounded-xl object-cover" />
+            <div>
+              <p class="font-display text-sm font-bold text-ink">Gift-Ready!</p>
+              <p class="text-xs text-ink/60">Wrapped with love</p>
+            </div>
+          </div>
+          <div class="absolute -right-4 -top-4 rounded-full bg-sun px-4 py-3 font-display text-xs font-bold uppercase tracking-wider text-ink shadow-lg animate-wiggle">
+            New Drops!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Bar -->
+    <section class="bg-sun px-4 py-10 sm:px-6" aria-label="Brand promises">
+      <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-center gap-4">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-coral-deep shadow-sm"><i data-lucide="heart" class="w-6 h-6"></i></div>
+          <div><h3 class="font-display font-bold text-ink">Made with Love</h3><p class="text-xs text-ink/75">Every piece chosen by parents, for little people.</p></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-turq-deep shadow-sm"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+          <div><h3 class="font-display font-bold text-ink">Quality First</h3><p class="text-xs text-ink/75">Child-safe materials, tested and built to last.</p></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#e59a10] shadow-sm"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
+          <div><h3 class="font-display font-bold text-ink">Little Things, Big Joy</h3><p class="text-xs text-ink/75">Small surprises that turn into big memories.</p></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-sky-deep shadow-sm"><i data-lucide="package" class="w-6 h-6"></i></div>
+          <div><h3 class="font-display font-bold text-ink">Packed with Care</h3><p class="text-xs text-ink/75">Gift-ready boxes that arrive safe and smiling.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <div class="text-center">
+        <p class="eyebrow text-coral-deep">Browse by wonder</p>
+        <h2 class="mt-2 font-display text-4xl font-bold text-ink sm:text-5xl">Shop Categories</h2>
+      </div>
+      <div id="categories-grid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5"></div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section id="bestsellers" class="bg-peach/60 px-4 py-20 sm:px-6">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div>
+            <p class="eyebrow text-turq-deep">Parents' favourites</p>
+            <h2 class="mt-2 font-display text-4xl font-bold text-ink sm:text-5xl">Best Sellers</h2>
+          </div>
+          <a href="#shop" onclick="setFilter('best')" class="btn btn-outline btn-sm">View All Best Sellers</a>
+        </div>
+        <div id="bestsellers-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- Choose Your Adventure -->
+    <section class="relative overflow-hidden bg-sky px-4 py-20 text-center sm:px-6">
+      <div class="mx-auto max-w-5xl">
+        <p class="font-script text-3xl text-white sm:text-4xl">choose your</p>
+        <h2 class="mt-1 font-display text-5xl font-bold text-white sm:text-6xl">Adventure</h2>
+        <div class="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <button onclick="jumpToShop('new')" class="group flex flex-col items-center gap-3 rounded-3xl bg-white/15 p-8 text-white backdrop-blur-sm transition hover:-translate-y-2 hover:bg-white/25">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-[#8fb5da] text-2xl font-display font-bold shadow-lg group-hover:scale-110 transition">✨</span>
+            <span class="font-display text-2xl font-bold">New</span>
+          </button>
+          <button onclick="jumpToShop('best')" class="group flex flex-col items-center gap-3 rounded-3xl bg-white/15 p-8 text-white backdrop-blur-sm transition hover:-translate-y-2 hover:bg-white/25">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-coral text-2xl font-display font-bold shadow-lg group-hover:scale-110 transition">⭐</span>
+            <span class="font-display text-2xl font-bold">Best</span>
+          </button>
+          <button onclick="jumpToShop('sale')" class="group flex flex-col items-center gap-3 rounded-3xl bg-white/15 p-8 text-white backdrop-blur-sm transition hover:-translate-y-2 hover:bg-white/25">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-turq text-2xl font-display font-bold shadow-lg group-hover:scale-110 transition">🏷️</span>
+            <span class="font-display text-2xl font-bold">Sale</span>
+          </button>
+          <button onclick="jumpToCategory('gifts')" class="group flex flex-col items-center gap-3 rounded-3xl bg-white/15 p-8 text-white backdrop-blur-sm transition hover:-translate-y-2 hover:bg-white/25">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-sun text-2xl font-display font-bold shadow-lg group-hover:scale-110 transition">🎁</span>
+            <span class="font-display text-2xl font-bold">Gifts</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Shop -->
+    <section id="shop" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <div class="text-center">
+        <p class="eyebrow text-coral-deep">All 20 playful picks</p>
+        <h2 class="mt-2 font-display text-4xl font-bold text-ink sm:text-5xl">Shop Everything</h2>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="mt-10 card-soft p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <!-- Category Pills -->
+          <div id="category-pills" class="flex flex-wrap gap-2"></div>
+
+          <!-- Sort & Filter -->
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="collection-filter" onchange="renderShop()" class="input !w-auto !py-2 !text-sm font-medium">
+              <option value="all">All Collections</option>
+              <option value="new">New Arrivals</option>
+              <option value="best">Best Sellers</option>
+              <option value="sale">On Sale</option>
+            </select>
+            <select id="sort-select" onchange="renderShop()" class="input !w-auto !py-2 !text-sm font-medium">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-4 border-t border-ink/5 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3 w-full sm:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-ink/50 shrink-0"></i>
+            <input id="shop-search" type="text" placeholder="Search toys, plush, blocks..." oninput="renderShop()" class="input !py-2 !text-sm" />
+          </div>
+          <div class="flex items-center gap-4 w-full sm:w-72">
+            <span class="text-xs font-bold uppercase tracking-wider text-ink/60 whitespace-nowrap">Max: <span id="max-price-label" class="text-coral-deep">₹2,500</span></span>
+            <input id="max-price-range" type="range" min="350" max="2500" step="50" value="2500" oninput="updatePriceLabel(); renderShop();" />
+          </div>
+        </div>
+      </div>
+
+      <p id="shop-count" class="mt-6 text-sm font-semibold text-ink/60"></p>
+      <div id="shop-grid" class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="relative overflow-hidden bg-turq px-4 py-20 sm:px-6">
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div class="text-center lg:text-left">
+          <p class="eyebrow text-ink/70">Up to 25% off selected gifts</p>
+          <h2 class="mt-4 font-display text-5xl font-bold leading-[1.02] text-ink sm:text-6xl">Wrap up the joy for less</h2>
+          <p class="mt-4 max-w-lg text-ink/80 mx-auto lg:mx-0">Curated gift boxes and wooden favourites ready to bring the biggest smiles to birthdays and everyday surprises.</p>
+          <button onclick="jumpToShop('sale')" class="btn btn-coral mt-8">Shop Sale Picks <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+        <div class="mx-auto max-w-md overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl">
+          <img src="https://images.pexels.com/photos/34657109/pexels-photo-34657109.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gift surprises" class="aspect-[4/3] w-full object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-cream px-4 py-20 sm:px-6">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-[2.5rem] shadow-xl">
+          <img src="https://images.pexels.com/photos/437746/pexels-photo-437746.jpeg?auto=compress&cs=tinysrgb&w=800" alt="About SillyMinis" class="aspect-[4/3] w-full object-cover" />
+        </div>
+        <div>
+          <p class="eyebrow text-turq-deep">Our Story</p>
+          <h2 class="mt-3 font-display text-4xl font-bold text-ink sm:text-5xl">A Little Brand with a Big Imagination</h2>
+          <p class="mt-5 text-ink/75 leading-relaxed">
+            SillyMinis began with a simple idea: childhood is made of little things — a favourite teddy, a tower of blocks, a page full of crayon sunshine — and those little things deserve to be extraordinary.
+          </p>
+          <p class="mt-4 text-ink/75 leading-relaxed">
+            We hand-pick toys that are beautiful, safe and built to be loved, then wrap them in a splash of colour and a lot of heart. Every collection is designed to spark curiosity, encourage hands-on play and bring families closer together.
+          </p>
+          <a href="#shop" class="btn btn-turq mt-8">Discover the Shop</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="reviews" class="bg-peach/50 px-4 py-20 sm:px-6">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center">
+          <p class="eyebrow text-coral-deep">Love notes</p>
+          <h2 class="mt-2 font-display text-4xl font-bold text-ink sm:text-5xl">What Families Say</h2>
+        </div>
+        <div id="reviews-grid" class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="bg-turq px-4 py-20 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-coral-deep shadow-md mb-4">
+          <i data-lucide="mail" class="w-7 h-7"></i>
+        </span>
+        <h2 class="font-display text-4xl font-bold text-ink sm:text-5xl">Join the Silly Club</h2>
+        <p class="mt-3 text-ink/80">Get first dibs on new drops, gift guides, and playful surprises.</p>
+        <form onsubmit="handleNewsletter(event)" class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <input id="newsletter-email" type="email" required placeholder="your@email.com" class="input flex-1" />
+          <button type="submit" class="btn btn-coral">Subscribe</button>
+        </form>
+        <p id="newsletter-msg" class="mt-3 text-sm font-semibold text-ink"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white">
+    <div class="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6">
+      <div class="grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-coral text-white font-display font-bold text-xl">S</span>
+            <span class="font-display text-2xl font-bold">Silly<span class="text-sun">Minis</span></span>
+          </div>
+          <p class="mt-4 max-w-sm text-sm text-white/75 leading-relaxed">
+            Little Things. BIG Smiles. A playful kids' boutique for plush pals, wooden toys, art &amp; craft and gifts that spark imagination.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-sun uppercase tracking-wider text-sm">Explore</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/75">
+            <li><a href="#categories" class="hover:text-sun transition">Categories</a></li>
+            <li><a href="#bestsellers" class="hover:text-sun transition">Best Sellers</a></li>
+            <li><a href="#shop" class="hover:text-sun transition">Shop All</a></li>
+            <li><a href="#about" class="hover:text-sun transition">Our Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-sun uppercase tracking-wider text-sm">Follow Us</h4>
+          <div class="mt-4 flex gap-3">
+            <a href="https://instagram.com/sillyminis" target="_blank" rel="noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-coral transition"><i data-lucide="camera" class="w-4 h-4"></i></a>
+            <a href="https://facebook.com/sillyminis" target="_blank" rel="noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-coral transition"><i data-lucide="share-2" class="w-4 h-4"></i></a>
+            <a href="https://youtube.com/@sillyminis" target="_blank" rel="noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-coral transition"><i data-lucide="play" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 border-t border-white/10 pt-6 text-center text-xs text-white/50">
+        © 2026 SillyMinis. Static HTML edition built for GitHub Pages.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-overlay" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm" onclick="toggleCart(false)"></div>
+  <aside id="cart-drawer" class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-cream shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-ink/10 p-5">
+      <h3 class="font-display text-2xl font-bold text-ink">Your Cart</h3>
+      <button onclick="toggleCart(false)" aria-label="Close cart" class="rounded-full p-2 hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="shipping-bar" class="bg-peach px-5 py-3 text-xs font-semibold text-ink"></div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    <div class="border-t border-ink/10 bg-white p-5 space-y-3">
+      <div class="flex justify-between text-sm"><span class="text-ink/70">Subtotal</span><span id="cart-subtotal" class="font-bold">₹0</span></div>
+      <div class="flex justify-between text-sm"><span class="text-ink/70">Shipping</span><span id="cart-shipping" class="font-bold">Free</span></div>
+      <div class="flex justify-between border-t border-ink/10 pt-3 font-display text-xl font-bold"><span>Total</span><span id="cart-total">₹0</span></div>
+      <button onclick="handleCheckout()" class="btn btn-coral w-full mt-2">Place Order Request</button>
+      <p class="text-center text-[11px] text-ink/50">Demo checkout — no real payment is processed.</p>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm" onclick="if(event.target===this) closeProductModal()">
+    <div id="product-modal-body" class="relative w-full max-w-2xl overflow-hidden rounded-[2rem] bg-white shadow-2xl animate-pop"></div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="hidden fixed inset-0 z-50 flex items-start justify-center bg-ink/60 pt-20 p-4 backdrop-blur-sm" onclick="if(event.target===this) toggleSearch(false)">
+    <div class="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-bold">Search SillyMinis</h3>
+        <button onclick="toggleSearch(false)" class="rounded-full p-2 hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <input id="overlay-search-input" type="text" placeholder="Type a toy name (e.g., Bear, Blocks, Crayon)..." oninput="renderOverlaySearch()" class="input" />
+      <div id="overlay-search-results" class="mt-4 max-h-72 overflow-y-auto space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm" onclick="if(event.target===this) toggleWishlistModal(false)">
+    <div class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-2xl font-bold">Your Wishlist</h3>
+        <button onclick="toggleWishlistModal(false)" class="rounded-full p-2 hover:bg-ink/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="wishlist-items" class="max-h-96 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 translate-y-16 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    const pexels = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
+
+    const ANNOUNCEMENTS = [
+      "Welcome to SillyMinis! ✨",
+      "Discover Something Special 🎁",
+      "Free Shipping on Orders Above ₹999 🚚"
+    ];
+
+    const CATEGORIES = [
+      { slug: "plush", name: "Plush Pals", desc: "Cuddly friends for bedtime hugs.", image: pexels(20692469), bg: "bg-blush" },
+      { slug: "wooden", name: "Wooden Play", desc: "Timeless, natural hands-on toys.", image: pexels(32720288), bg: "bg-sun" },
+      { slug: "art", name: "Art & Craft", desc: "Colourful kits for tiny artists.", image: pexels(4815080), bg: "bg-turq" },
+      { slug: "baby", name: "Baby Joy", desc: "Gentle first toys for explorers.", image: pexels(6392802), bg: "bg-sky" },
+      { slug: "gifts", name: "Gift Sets", desc: "Wrapped-with-love surprises.", image: pexels(9196738), bg: "bg-coral" },
+    ];
+
+    const PRODUCTS = [
+      { id: "sm-001", name: "Rainbow Stacker Rings", category: "wooden", price: 899, originalPrice: 1199, rating: 4.9, reviews: 214, image: pexels(6219107), tagline: "Stack, sort & giggle", age: "1+ years", bestseller: true, details: ["Smooth sanded wooden rings", "Water-based colours", "Child-safe, non-toxic materials"] },
+      { id: "sm-002", name: "Counting Fun Blocks", category: "wooden", price: 649, rating: 4.7, reviews: 96, image: pexels(311268), tagline: "Numbers made playful", age: "2+ years", isNew: true, details: ["Set of 12 numbered blocks", "Rounded, splinter-free edges", "Child-safe, non-toxic materials"] },
+      { id: "sm-003", name: "Sunny Block Builder Set", category: "wooden", price: 1299, originalPrice: 1599, rating: 4.8, reviews: 158, image: pexels(6693306), tagline: "Build bigger than big", age: "3+ years", bestseller: true, details: ["48 chunky wooden pieces", "Cotton storage pouch included", "Child-safe, non-toxic materials"] },
+      { id: "sm-004", name: "Choo-Choo Wooden Train", category: "wooden", price: 1099, rating: 4.8, reviews: 71, image: pexels(32720288), tagline: "All aboard the giggle express", age: "2+ years", isNew: true, details: ["Magnetic carriages", "Hand-finished paint", "Child-safe, non-toxic materials"] },
+      { id: "sm-005", name: "Little Captain Sailing Ship", category: "wooden", price: 1499, originalPrice: 1799, rating: 4.6, reviews: 43, image: pexels(189530), tagline: "Ahoy, tiny explorers!", age: "4+ years", details: ["Detailed wooden hull", "Cotton sails", "Child-safe, non-toxic materials"] },
+      { id: "sm-006", name: "ABC Alphabet Blocks", category: "wooden", price: 749, rating: 4.9, reviews: 305, image: pexels(12955867), tagline: "First words, first wins", age: "2+ years", bestseller: true, details: ["26 letter blocks", "Uppercase & lowercase", "Child-safe, non-toxic materials"] },
+      { id: "sm-007", name: "Bandana Bear", category: "plush", price: 999, rating: 4.9, reviews: 188, image: pexels(15130371), tagline: "Soft hugs, checked scarf", age: "0+ years", bestseller: true, details: ["Ultra-soft premium plush", "Removable scarf", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-008", name: "Picnic Bear Trio", category: "plush", price: 1899, originalPrice: 2299, rating: 4.8, reviews: 52, image: pexels(20692469), tagline: "Three friends, one big cuddle", age: "0+ years", isNew: true, details: ["Set of three mini bears", "Embroidered faces", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-009", name: "Snuggle Bear", category: "plush", price: 1199, rating: 4.7, reviews: 87, image: pexels(34967453), tagline: "Cosy in every season", age: "0+ years", details: ["Knitted outfit", "Hypoallergenic filling", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-010", name: "Hello Bear", category: "plush", price: 799, originalPrice: 999, rating: 4.8, reviews: 142, image: pexels(39546917), tagline: "Always ready to say hi", age: "0+ years", bestseller: true, details: ["Soft velvety fur", "Fully machine washable", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-011", name: "Crayon Garden Set", category: "art", price: 449, originalPrice: 549, rating: 4.8, reviews: 263, image: pexels(33590130), tagline: "Colour outside the lines", age: "3+ years", bestseller: true, details: ["24 jumbo wax crayons", "Washable & non-toxic", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-012", name: "Rainbow Crayon Box", category: "art", price: 349, rating: 4.6, reviews: 119, image: pexels(8535161), tagline: "A whole rainbow in a box", age: "3+ years", details: ["16 vibrant shades", "Peel-free wrappers", "Child-safe, non-toxic materials"] },
+      { id: "sm-013", name: "Doodle & Draw Studio Kit", category: "art", price: 1199, rating: 4.9, reviews: 64, image: pexels(4815080), tagline: "A pocket-size art studio", age: "4+ years", isNew: true, details: ["Crayons, markers & paper pad", "Carry-all box", "Easy to clean"] },
+      { id: "sm-014", name: "Rainbow Rattle", category: "baby", price: 549, rating: 4.9, reviews: 231, image: pexels(6392802), tagline: "Gentle sounds, happy hands", age: "0+ years", bestseller: true, details: ["Beechwood ring & beads", "Gentle rattle sound", "Child-safe, non-toxic materials"] },
+      { id: "sm-015", name: "Tiny Tots Play Set", category: "baby", price: 699, rating: 4.5, reviews: 38, image: pexels(7916117), tagline: "Roll, brush & explore", age: "6m+", details: ["Soft play ball & brush", "Sensory textures", "Child-safe, non-toxic materials"] },
+      { id: "sm-016", name: "Stack & Giggle Blocks", category: "baby", price: 899, rating: 4.7, reviews: 74, image: pexels(8504335), tagline: "Big blocks for small hands", age: "1+ years", isNew: true, details: ["Oversized baby-safe blocks", "Soft rounded corners", "Easy to clean"] },
+      { id: "sm-017", name: "Surprise Gift Box", category: "gifts", price: 1799, originalPrice: 2199, rating: 4.9, reviews: 176, image: pexels(9196738), tagline: "Unwrap a little wonder", age: "1+ years", bestseller: true, details: ["Plush toy + keepsake card", "Reusable gift box", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-018", name: "Birthday Joy Bundle", category: "gifts", price: 2499, rating: 4.8, reviews: 29, image: pexels(7423735), tagline: "Everything for a big day", age: "3+ years", isNew: true, details: ["Three curated toys", "Party-ready wrapping", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-019", name: "Little Wonder Gift Box", category: "gifts", price: 1399, rating: 4.7, reviews: 58, image: pexels(7173311), tagline: "Small box, huge smiles", age: "2+ years", details: ["Two hand-picked surprises", "Ribbon & gift tag", "Gift-ready SillyMinis packaging"] },
+      { id: "sm-020", name: "Unwrap the Joy Hamper", category: "gifts", price: 1999, originalPrice: 2399, rating: 4.8, reviews: 91, image: pexels(9628363), tagline: "The ultimate cosy gift", age: "2+ years", details: ["Plush, blocks & colouring set", "Premium hamper basket", "Gift-ready SillyMinis packaging"] },
+    ];
+
+    const REVIEWS = [
+      { name: "Aanya M.", city: "Mumbai", text: "The Bandana Bear is now officially part of the family. The quality is beautiful and the packaging felt like a real gift!", bg: "bg-[#ffe3e3]" },
+      { name: "Rohan K.", city: "Bengaluru", text: "Ordered the stacker rings for my niece's first birthday. She hasn't put them down — and neither have the grown-ups.", bg: "bg-[#e4f4f2]" },
+      { name: "Priya S.", city: "Delhi", text: "Fast delivery, gorgeous toys and lovely little touches. SillyMinis is my new go-to for every birthday gift.", bg: "bg-[#fff3d6]" },
+      { name: "Meera & Dev", city: "Pune", text: "Our toddler adores the wooden train. It feels sturdy, safe and looks stunning on the shelf.", bg: "bg-[#e3eef7]" },
+      { name: "Sana A.", city: "Hyderabad", text: "The crayon set is so vibrant! My daughter's drawings have never been more colourful. Highly recommend.", bg: "bg-[#ffe0dc]" },
+      { name: "Kabir J.", city: "Chennai", text: "Unwrapped the Surprise Gift Box and the smiles lasted all weekend. Worth every rupee!", bg: "bg-[#e4f4f2]" },
+    ];
+
+    const FREE_SHIPPING_THRESHOLD = 999;
+    const SHIPPING_FEE = 79;
+    const formatINR = (n) => `₹${n.toLocaleString("en-IN")}`;
+
+    let announcementIdx = 0;
+    let activeCategory = "all";
+    let cart = JSON.parse(localStorage.getItem("sm_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("sm_wishlist") || "[]");
+
+    const saveState = () => {
+      localStorage.setItem("sm_cart", JSON.stringify(cart));
+      localStorage.setItem("sm_wishlist", JSON.stringify(wishlist));
+      updateBadges();
+    };
+
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("translate-y-16", "opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("translate-y-16", "opacity-0"), 2400);
+    };
+
+    const changeAnnouncement = (dir) => {
+      announcementIdx = (announcementIdx + dir + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+      document.getElementById("announcement-text").textContent = ANNOUNCEMENTS[announcementIdx];
+    };
+    setInterval(() => changeAnnouncement(1), 4000);
+
+    const productCardHTML = (p) => {
+      const wished = wishlist.includes(p.id);
+      const disc = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+      return `
+        <article class="group card-soft flex flex-col overflow-hidden transition hover:-translate-y-1.5">
+          <div class="relative aspect-square overflow-hidden bg-peach cursor-pointer" onclick="openProductModal('${p.id}')">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="absolute left-3 top-3 flex flex-col gap-1.5">
+              ${disc > 0 ? `<span class="rounded-full bg-coral-deep px-2.5 py-1 text-[10px] font-bold uppercase text-white shadow-sm">-${disc}%</span>` : ""}
+              ${p.isNew ? `<span class="rounded-full bg-turq-deep px-2.5 py-1 text-[10px] font-bold uppercase text-white shadow-sm">New</span>` : ""}
+              ${p.bestseller ? `<span class="rounded-full bg-sun px-2.5 py-1 text-[10px] font-bold uppercase text-ink shadow-sm">Best</span>` : ""}
+            </div>
+            <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="Wishlist" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition hover:scale-110">
+              <svg class="w-4 h-4 ${wished ? 'fill-coral-deep text-coral-deep' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-xs text-ink/60">
+              <span class="uppercase font-bold tracking-wider">${p.age}</span>
+              <span class="flex items-center gap-1 font-semibold text-ink"><span class="text-sun">★</span> ${p.rating} (${p.reviews})</span>
+            </div>
+            <h3 onclick="openProductModal('${p.id}')" class="mt-1.5 font-display text-lg font-bold text-ink hover:text-coral-deep cursor-pointer transition">${p.name}</h3>
+            <p class="mt-0.5 text-xs text-ink/65 line-clamp-2">${p.tagline}</p>
+            <div class="mt-auto pt-4 flex items-center justify-between">
+              <div>
+                <span class="font-display text-lg font-bold text-ink">${formatINR(p.price)}</span>
+                ${p.originalPrice ? `<span class="ml-1.5 text-xs text-ink/40 line-through">${formatINR(p.originalPrice)}</span>` : ""}
+              </div>
+              <button onclick="addToCart('${p.id}')" class="btn btn-coral btn-sm !px-3.5 !py-2">Add</button>
+            </div>
+          </div>
+        </article>
+      `;
+    };
+
+    const renderCategories = () => {
+      document.getElementById("categories-grid").innerHTML = CATEGORIES.map(c => `
+        <button onclick="jumpToCategory('${c.slug}')" class="group text-left overflow-hidden rounded-[2rem] ${c.bg} p-4 transition hover:-translate-y-2 shadow-md">
+          <div class="aspect-square overflow-hidden rounded-2xl bg-white">
+            <img src="${c.image}" alt="${c.name}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          </div>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">${c.name}</h3>
+          <p class="mt-1 text-xs text-ink/75">${c.desc}</p>
+        </button>
+      `).join("");
+    };
+
+    const renderBestSellers = () => {
+      const list = PRODUCTS.filter(p => p.bestseller).slice(0, 4);
+      document.getElementById("bestsellers-grid").innerHTML = list.map(productCardHTML).join("");
+    };
+
+    const renderCategoryPills = () => {
+      const pills = [{ slug: "all", name: "All" }, ...CATEGORIES];
+      document.getElementById("category-pills").innerHTML = pills.map(c => `
+        <button onclick="setCategory('${c.slug}')" class="rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition ${activeCategory === c.slug ? 'bg-ink text-white' : 'bg-peach text-ink hover:bg-blush'}">
+          ${c.name}
+        </button>
+      `).join("");
+    };
+
+    const updatePriceLabel = () => {
+      const val = Number(document.getElementById("max-price-range").value);
+      document.getElementById("max-price-label").textContent = formatINR(val);
+    };
+
+    const renderShop = () => {
+      const q = document.getElementById("shop-search").value.trim().toLowerCase();
+      const col = document.getElementById("collection-filter").value;
+      const sort = document.getElementById("sort-select").value;
+      const maxPrice = Number(document.getElementById("max-price-range").value);
+
+      let list = PRODUCTS.filter(p => {
+        if (activeCategory !== "all" && p.category !== activeCategory) return false;
+        if (col === "new" && !p.isNew) return false;
+        if (col === "best" && !p.bestseller) return false;
+        if (col === "sale" && !p.originalPrice) return false;
+        if (p.price > maxPrice) return false;
+        if (q && !(p.name.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById("shop-count").textContent = `Showing ${list.length} product${list.length === 1 ? "" : "s"}`;
+      document.getElementById("shop-grid").innerHTML = list.length
+        ? list.map(productCardHTML).join("")
+        : `<div class="col-span-full py-12 text-center text-ink/60 font-medium">No toys match your filters. Try adjusting the price or search!</div>`;
+    };
+
+    const setCategory = (slug) => { activeCategory = slug; renderCategoryPills(); renderShop(); };
+    const setFilter = (f) => { document.getElementById("collection-filter").value = f; renderShop(); };
+    const jumpToCategory = (slug) => { setCategory(slug); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
+    const jumpToShop = (f) => { activeCategory = "all"; renderCategoryPills(); setFilter(f); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
+
+    const addToCart = (id) => {
+      const item = cart.find(c => c.id === id);
+      if (item) item.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveState();
+      renderCart();
+      showToast("Added to cart! 🛒");
+    };
+
+    const updateQty = (id, delta) => {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveState();
+      renderCart();
+    };
+
+    const toggleWishlist = (id) => {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+        showToast("Removed from wishlist");
+      } else {
+        wishlist.push(id);
+        showToast("Saved to wishlist! ❤️");
+      }
+      saveState();
+      renderBestSellers();
+      renderShop();
+      renderWishlistModal();
+    };
+
+    const updateBadges = () => {
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("cart-badge").textContent = count;
+      const wb = document.getElementById("wishlist-badge");
+      wb.textContent = wishlist.length;
+      wb.classList.toggle("hidden", wishlist.length === 0);
+    };
+
+    const renderCart = () => {
+      const itemsEl = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<div class="py-16 text-center text-ink/55"><p class="font-display text-xl font-bold">Your cart is empty</p><p class="mt-1 text-sm">Add some playful surprises!</p></div>`;
+      } else {
+        itemsEl.innerHTML = cart.map(({ id, qty }) => {
+          const p = PRODUCTS.find(x => x.id === id);
+          if (!p) return "";
+          return `
+            <div class="flex gap-4 rounded-2xl bg-white p-3 shadow-sm">
+              <img src="${p.image}" alt="${p.name}" class="h-20 w-20 rounded-xl object-cover shrink-0" />
+              <div class="flex-1">
+                <h4 class="font-display font-bold text-sm text-ink">${p.name}</h4>
+                <p class="text-xs font-bold text-coral-deep mt-0.5">${formatINR(p.price)}</p>
+                <div class="mt-2 flex items-center gap-2">
+                  <button onclick="updateQty('${id}', -1)" class="h-7 w-7 rounded-full bg-peach font-bold hover:bg-blush transition">-</button>
+                  <span class="w-5 text-center text-sm font-bold">${qty}</span>
+                  <button onclick="updateQty('${id}', 1)" class="h-7 w-7 rounded-full bg-peach font-bold hover:bg-blush transition">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const subtotal = cart.reduce((s, c) => {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        return s + (p ? p.price * c.qty : 0);
+      }, 0);
+      const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      document.getElementById("cart-subtotal").textContent = formatINR(subtotal);
+      document.getElementById("cart-shipping").textContent = shipping === 0 ? "Free" : formatINR(shipping);
+      document.getElementById("cart-total").textContent = formatINR(subtotal + shipping);
+
+      const bar = document.getElementById("shipping-bar");
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        bar.textContent = "🎉 You unlocked FREE shipping!";
+      } else {
+        bar.textContent = `Add ${formatINR(FREE_SHIPPING_THRESHOLD - subtotal)} more for free shipping!`;
+      }
+    };
+
+    const toggleCart = (open) => {
+      document.getElementById("cart-overlay").classList.toggle("hidden", !open);
+      document.getElementById("cart-drawer").classList.toggle("translate-x-full", !open);
+      if (open) renderCart();
+    };
+
+    const handleCheckout = () => {
+      if (cart.length === 0) return showToast("Your cart is empty!");
+      cart = [];
+      saveState();
+      renderCart();
+      toggleCart(false);
+      showToast("Order request received! (Demo mode) 🎉");
+    };
+
+    const openProductModal = (id) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("product-modal-body").innerHTML = `
+        <button onclick="closeProductModal()" class="absolute right-4 top-4 z-10 rounded-full bg-white p-2 shadow-md hover:bg-peach">✕</button>
+        <div class="grid sm:grid-cols-2">
+          <img src="${p.image}" alt="${p.name}" class="h-64 w-full object-cover sm:h-full" />
+          <div class="p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-turq-deep">${p.category} • ${p.age}</span>
+              <h3 class="mt-1 font-display text-2xl font-bold text-ink">${p.name}</h3>
+              <p class="mt-1 text-sm text-ink/65">${p.tagline}</p>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-display text-2xl font-bold text-coral-deep">${formatINR(p.price)}</span>
+                ${p.originalPrice ? `<span class="text-sm text-ink/40 line-through">${formatINR(p.originalPrice)}</span>` : ""}
+              </div>
+              <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+                ${p.details.map(d => `<li>• ${d}</li>`).join("")}
+              </ul>
+            </div>
+            <button onclick="addToCart('${p.id}'); closeProductModal(); toggleCart(true);" class="btn btn-coral w-full mt-6">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("product-modal").classList.remove("hidden");
+    };
+    const closeProductModal = () => document.getElementById("product-modal").classList.add("hidden");
+
+    const toggleSearch = (open) => {
+      document.getElementById("search-overlay").classList.toggle("hidden", !open);
+      if (open) {
+        document.getElementById("overlay-search-input").focus();
+        renderOverlaySearch();
+      }
+    };
+
+    const renderOverlaySearch = () => {
+      const q = document.getElementById("overlay-search-input").value.trim().toLowerCase();
+      const matches = PRODUCTS.filter(p => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)).slice(0, 6);
+      document.getElementById("overlay-search-results").innerHTML = matches.map(p => `
+        <button onclick="toggleSearch(false); openProductModal('${p.id}')" class="flex w-full items-center gap-3 rounded-2xl p-2 hover:bg-peach transition text-left">
+          <img src="${p.image}" alt="${p.name}" class="h-12 w-12 rounded-xl object-cover" />
+          <div class="flex-1"><p class="font-display font-bold text-sm text-ink">${p.name}</p><p class="text-xs text-ink/60">${formatINR(p.price)}</p></div>
+        </button>
+      `).join("");
+    };
+
+    const toggleWishlistModal = (open) => {
+      document.getElementById("wishlist-modal").classList.toggle("hidden", !open);
+      if (open) renderWishlistModal();
+    };
+
+    const renderWishlistModal = () => {
+      const el = document.getElementById("wishlist-items");
+      if (wishlist.length === 0) {
+        el.innerHTML = `<p class="py-8 text-center text-sm text-ink/60">No saved items yet. Tap the heart on any toy!</p>`;
+        return;
+      }
+      el.innerHTML = wishlist.map(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return "";
+        return `
+          <div class="flex items-center gap-3 rounded-2xl bg-peach/50 p-3">
+            <img src="${p.image}" alt="${p.name}" class="h-14 w-14 rounded-xl object-cover" />
+            <div class="flex-1">
+              <p class="font-display font-bold text-sm">${p.name}</p>
+              <p class="text-xs font-bold text-coral-deep">${formatINR(p.price)}</p>
+            </div>
+            <button onclick="addToCart('${p.id}')" class="btn btn-coral btn-sm !py-1.5 !px-3">Add</button>
+            <button onclick="toggleWishlist('${p.id}')" class="text-ink/50 hover:text-coral-deep p-1">✕</button>
+          </div>
+        `;
+      }).join("");
+    };
+
+    const handleNewsletter = (e) => {
+      e.preventDefault();
+      const email = document.getElementById("newsletter-email").value.trim();
+      if (!email) return;
+      document.getElementById("newsletter-msg").textContent = `Welcome to the Silly Club, ${email}! 🎉`;
+      document.getElementById("newsletter-email").value = "";
+      showToast("Subscribed to Silly Club! ✨");
+    };
+
+    const renderReviews = () => {
+      document.getElementById("reviews-grid").innerHTML = REVIEWS.map(r => `
+        <div class="${r.bg} rounded-[2rem] p-6 shadow-sm">
+          <div class="text-sun text-lg tracking-wider">★★★★★</div>
+          <p class="mt-3 text-sm text-ink/85 leading-relaxed">"${r.text}"</p>
+          <p class="mt-4 font-display font-bold text-ink">${r.name} <span class="font-sans text-xs font-normal text-ink/60">— ${r.city}</span></p>
+        </div>
+      `).join("");
+    };
+
+    // Init
+    renderCategories();
+    renderBestSellers();
+    renderCategoryPills();
+    renderShop();
+    renderReviews();
+    updateBadges();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
